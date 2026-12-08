@@ -479,27 +479,31 @@ namespace RD_AAOW
 			switch (KAPRSupport.CheckFields (IsRegistrationChange, AddressIndexField.Enabled,
 				FNOpenDateField.Enabled && FNCloseDateField.Enabled))
 				{
-				case -1:
-				case -2:
-				case -3:
-				case -4:
-				case -5:
-				case -6:
-				case -7:
-				case -8:
-				case -9:
-				case -10:
+				/*case FieldsCheckResults.IncorrectINN:
+				case FieldsCheckResults.IncorrectOGRN:
+				case FieldsCheckResults.IncorrectKPP:
+				case FieldsCheckResults.IncorrectFSSerial:
+				case FieldsCheckResults.IncorrectRN:
+				case FieldsCheckResults.IncorrectPostIndex:
+				case FieldsCheckResults.IncorrectFDNumber:
+				case FieldsCheckResults.IncorrectFiscalSign:
+				case FieldsCheckResults.NoReasonSpecified:
+				case FieldsCheckResults.IncorrectRNChecksum:*/
+				default:
 					RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.LockSmallSize,
 						KAPRSupport.CheckFieldsError);
 					return;
 
-				case -11:
+				case FieldsCheckResults.QuestionableDatesOrder:
 					if (RDInterface.MessageBox (RDMessageFlags.Question | RDMessageFlags.LockSmallSize,
 						KAPRSupport.CheckFieldsError,
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_Next),
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_Cancel)) != RDMessageButtons.ButtonOne)
 						return;
 
+					break;
+
+				case FieldsCheckResults.Ok:
 					break;
 				}
 

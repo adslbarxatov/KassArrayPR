@@ -1388,7 +1388,7 @@ namespace RD_AAOW
 			switch (KAPRSupport.CheckFields (IsRegistrationChange, addressIndexField.IsEnabled,
 				fnOpenDateButton.IsEnabled && fnCloseDateButton.IsEnabled))
 				{
-				case -1:
+				case FieldsCheckResults.IncorrectINN:
 					innField.Focus ();
 					await RDInterface.ShowMessage (KAPRSupport.CheckFieldsError,
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_OK));
@@ -1396,7 +1396,7 @@ namespace RD_AAOW
 					RDGenerics.HideKeyboard (innField);
 					return;
 
-				case -2:
+				case FieldsCheckResults.IncorrectOGRN:
 					ogrnField.Focus ();
 					await RDInterface.ShowMessage (KAPRSupport.CheckFieldsError,
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_OK));
@@ -1404,7 +1404,7 @@ namespace RD_AAOW
 					RDGenerics.HideKeyboard (ogrnField);
 					return;
 
-				case -3:
+				case FieldsCheckResults.IncorrectKPP:
 					kppField.Focus ();
 					await RDInterface.ShowMessage (KAPRSupport.CheckFieldsError,
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_OK));
@@ -1412,7 +1412,7 @@ namespace RD_AAOW
 					RDGenerics.HideKeyboard (kppField);
 					return;
 
-				case -4:
+				case FieldsCheckResults.IncorrectFSSerial:
 					fnSerialField.Focus ();
 					await RDInterface.ShowMessage (KAPRSupport.CheckFieldsError,
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_OK));
@@ -1420,7 +1420,7 @@ namespace RD_AAOW
 					RDGenerics.HideKeyboard (fnSerialField);
 					return;
 
-				case -5:
+				case FieldsCheckResults.IncorrectRN:
 					kktRNMField.Focus ();
 					await RDInterface.ShowMessage (KAPRSupport.CheckFieldsError,
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_OK));
@@ -1428,7 +1428,7 @@ namespace RD_AAOW
 					RDGenerics.HideKeyboard (kktRNMField);
 					return;
 
-				case -6:
+				case FieldsCheckResults.IncorrectPostIndex:
 					addressIndexField.Focus ();
 					await RDInterface.ShowMessage (KAPRSupport.CheckFieldsError,
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_OK));
@@ -1436,7 +1436,7 @@ namespace RD_AAOW
 					RDGenerics.HideKeyboard (addressIndexField);
 					return;
 
-				case -7:
+				case FieldsCheckResults.IncorrectFDNumber:
 					fnCloseFDField.Focus ();
 					await RDInterface.ShowMessage (KAPRSupport.CheckFieldsError,
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_OK));
@@ -1444,7 +1444,7 @@ namespace RD_AAOW
 					RDGenerics.HideKeyboard (fnCloseFDField);
 					return;
 
-				case -8:
+				case FieldsCheckResults.IncorrectFiscalSign:
 					fnCloseFPDField.Focus ();
 					await RDInterface.ShowMessage (KAPRSupport.CheckFieldsError,
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_OK));
@@ -1452,12 +1452,12 @@ namespace RD_AAOW
 					RDGenerics.HideKeyboard (fnCloseFPDField);
 					return;
 
-				case -9:
+				case FieldsCheckResults.NoReasonSpecified:
 					await RDInterface.ShowMessage (KAPRSupport.CheckFieldsError,
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_OK));
 					return;
 
-				case -10:
+				case FieldsCheckResults.IncorrectRNChecksum:
 					kktRNMField.Focus ();
 					await RDInterface.ShowMessage (KAPRSupport.CheckFieldsError,
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_OK));
@@ -1465,7 +1465,7 @@ namespace RD_AAOW
 					RDGenerics.HideKeyboard (kktRNMField);
 					return;
 
-				case -11:
+				case FieldsCheckResults.QuestionableDatesOrder:
 					if (!await RDInterface.ShowMessage (KAPRSupport.CheckFieldsError,
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_Next),
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_Cancel)))
