@@ -216,7 +216,7 @@ namespace RD_AAOW
 			bool hasINN = !string.IsNullOrWhiteSpace (INNField.Text);
 			if (!hasINN && !hasUserName)
 				{
-				RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText | RDMessageFlags.LockSmallSize,
+				RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText /*| RDMessageFlags.LockSmallSize*/,
 					"Укажите наименование пользователя или его ИНН для выполнения поиска");
 				return;
 				}
@@ -253,7 +253,7 @@ namespace RD_AAOW
 			// Обработка краевых условий
 			if (!hasINN && (v == null))
 				{
-				RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText | RDMessageFlags.LockSmallSize,
+				RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText /*| RDMessageFlags.LockSmallSize*/,
 					"Не удалось найти пользователя по названию. Укажите его ИНН и повторите попытку");
 				kl.Dispose ();
 				return;
@@ -479,23 +479,13 @@ namespace RD_AAOW
 			switch (KAPRSupport.CheckFields (IsRegistrationChange, AddressIndexField.Enabled,
 				FNOpenDateField.Enabled && FNCloseDateField.Enabled))
 				{
-				/*case FieldsCheckResults.IncorrectINN:
-				case FieldsCheckResults.IncorrectOGRN:
-				case FieldsCheckResults.IncorrectKPP:
-				case FieldsCheckResults.IncorrectFSSerial:
-				case FieldsCheckResults.IncorrectRN:
-				case FieldsCheckResults.IncorrectPostIndex:
-				case FieldsCheckResults.IncorrectFDNumber:
-				case FieldsCheckResults.IncorrectFiscalSign:
-				case FieldsCheckResults.NoReasonSpecified:
-				case FieldsCheckResults.IncorrectRNChecksum:*/
 				default:
-					RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.LockSmallSize,
+					RDInterface.MessageBox (RDMessageFlags.Warning /*| RDMessageFlags.LockSmallSize*/,
 						KAPRSupport.CheckFieldsError);
 					return;
 
 				case FieldsCheckResults.QuestionableDatesOrder:
-					if (RDInterface.MessageBox (RDMessageFlags.Question | RDMessageFlags.LockSmallSize,
+					if (RDInterface.MessageBox (RDMessageFlags.Question /*| RDMessageFlags.LockSmallSize*/,
 						KAPRSupport.CheckFieldsError,
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_Next),
 						RDLocale.GetDefaultText (RDLDefaultTexts.Button_Cancel)) != RDMessageButtons.ButtonOne)
@@ -951,8 +941,9 @@ namespace RD_AAOW
 				}
 			catch
 				{
-				RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText | RDMessageFlags.LockSmallSize,
-					"Файл заявления повреждён и не может быть загружен полностью. Проверьте поля заявления перед формированием");
+				RDInterface.MessageBox (RDMessageFlags.Warning | RDMessageFlags.CenterText /*| RDMessageFlags.LockSmallSize*/,
+					"Файл заявления повреждён и не может быть загружен полностью. " +
+					"Проверьте поля заявления перед формированием");
 				return;
 				}
 			}
